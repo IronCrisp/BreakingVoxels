@@ -171,10 +171,10 @@ The following sound effects were sourced from [Freesound](https://freesound.org/
 
 | File | Original Sound | Creator | License |
 |---|---|---|---|
-| `cannon.ogg` | [Cannonball.mp3] | [Kastenfrosch] | CC0 |
-| `nuke.ogg` | [Bomb Falling Whistle] | [Qvantor] | CC0 |
-| `bowling_strike.ogg` | [Bowling Strike] | [SieuAmThanh] | CC0 |
-| `pop.ogg` | [Hard pop.wav] | [juskiddink] | CC BY 4.0 |
+| `cannon.ogg` | Cannonball.mp3 | Kastenfrosch | CC0 |
+| `nuke.ogg` | Bomb Falling Whistle | Qvantor | CC0 |
+| `bowling_strike.ogg` | Bowling Strike | SieuAmThanh | CC0 |
+| `pop.ogg` | Hard pop.wav | juskiddink | CC BY 4.0 |
 
 Links to each original sound:
 - `cannon.ogg`: https://freesound.org/people/Kastenfrosch/sounds/162455/
