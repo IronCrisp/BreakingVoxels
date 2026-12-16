@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreakingVoxels</title>
+  <style>body{color:#fff;background-color:#111;margin:0;font-family:monospace;overflow:hidden}#ui{pointer-events:auto;background:#000c;border-radius:8px;width:260px;max-height:95vh;padding:15px;position:absolute;top:10px;left:10px;overflow-y:auto}canvas{display:block}button,input{width:100%;margin-top:10px}button{cursor:pointer;background:#fa0;border:none;padding:8px;font-family:monospace;font-weight:700}button:hover{background:#fc4}.slider-group{margin-top:10px}label{justify-content:space-between;align-items:center;display:flex}.toggle-group{background:#333;border-radius:4px;justify-content:space-between;align-items:center;margin-top:15px;padding:8px;display:flex}</style>
+  <script type="module" crossorigin src="/BreakingVoxels/assets/index-DECmHj8P.js"></script>
+</head>
+<body>
+  <div id="ui">
+    <h2>BreakingVoxels</h2>
+    
+    <div class="slider-group">
+      <label>Explosion Radius <span id="radius-val">2.0</span></label>
+      <input type="range" id="radius-slider" min="1" max="5" step="0.5" value="2.0">
+    </div>
+
+    <div id="nuke-radius-container" style="display: none;">
+      <label for="nuke-radius-slider">
+        Nuke Radius: <span id="nuke-radius-value">12</span>
+      </label>
+      <input type="range" id="nuke-radius-slider" min="5" max="50" step="1" value="12">
+    </div>
+
+    <div class="toggle-group" style="flex-direction: row; justify-content: space-between;">
+      <label for="color-picker">Block Color:</label>
+      <input type="color" id="color-picker" value="#d4af37" style="width: 50px; height: 30px; padding: 0; border: none; cursor: pointer;">
+    </div>
+
+    <div class="toggle-group" style="flex-direction: column; align-items: flex-start;">
+      <label for="tool-select" style="margin-bottom: 5px;">Active Tool:</label>
+      <select id="tool-select" style="width: 100%; padding: 5px; font-family: monospace; font-weight: bold;">
+        <option value="cannon">Physics Cannon</option>
+        <option value="laser">Instant Laser (Raycast)</option>
+        <option value="nuke">Nuke</option>
+        <option value="build">Build Mode (Painter)</option>
+      </select>
+      <div class="toggle-group">
+        <label for="mouselook-toggle">First-Person Mouselook:</label>
+        <input type="checkbox" id="mouselook-toggle" style="width: 20px; height: 20px;">
+      </div>
+    </div>
+
+    <div id="build-options" class="toggle-group" style="flex-direction: column; align-items: flex-start;">
+      <label for="build-shape">Build Shape:</label>
+      <select id="build-shape" style="width: 100%; padding: 5px; font-family: monospace;">
+        <option value="voxel">Single Block</option>
+        <option value="wall">Wall</option>
+        <option value="pyramid">Pyramid</option>
+        <option value="cube">Cube (5×5×5)</option>
+        <option value="tower">Tower (3×15)</option>
+        <option value="platform">Platform (11×11)</option>
+        <option value="sphere">Sphere</option>
+        <option value="image">Import PNG Image</option>
+      </select>
+
+      <div id="brush-size-group" style="width: 100%; margin-top: 8px;">
+        <label style="width: 100%;">
+          Brush Size: <span id="brush-size-value">1 × 1 × 1</span>
+        </label>
+
+        <label for="brush-x" style="margin-top: 4px;">X: <span id="brush-x-val">1</span></label>
+        <input type="range" id="brush-x" min="1" max="25" step="1" value="1">
+
+        <label for="brush-y" style="margin-top: 4px;">Y: <span id="brush-y-val">1</span></label>
+        <input type="range" id="brush-y" min="1" max="25" step="1" value="1">
+
+        <label for="brush-z" style="margin-top: 4px;">Z: <span id="brush-z-val">1</span></label>
+        <input type="range" id="brush-z" min="1" max="25" step="1" value="1">
+      </div>
+
+      <label for="image-upload" style="margin-top: 8px;">PNG Image:</label>
+      <input type="file" id="image-upload" accept="image/png">
+      <span id="image-status">No image loaded.</span>
+    </div>
+
+    <button id="btn-save">💾 Save Scene</button>
+    <button id="btn-load">📂 Load Scene</button>
+    <button id="btn-reset">Clear World</button>
+  </div>
+  
+</body>
+</html>
