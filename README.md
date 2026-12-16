@@ -155,7 +155,7 @@ BreakingVoxels/
 - **cannon-es** — MIT License
 - **Vite** — MIT License
 - **Node.js / npm** — development toolchain
-- **Audio clips** — CC0 free sound libraries (freesound / pixabay)
+- **Audio clips** — CC0 free sound libraries (freesound)
 - **CS460 Computer Graphics** course materials — UMass Boston
 - **AI assistants (ChatGPT, DeepSeek)** — used as debugging and ideation aids for:
   - Three.js-specific quirks (InstancedMesh instance-color buffer initialization)
@@ -164,5 +164,22 @@ BreakingVoxels/
   - Audio setup (AudioListener / AudioContext unlock)
   - Feature suggestions and code review
   - See [`AI_CHANGELOG.md`](./AI_CHANGELOG.md) for a complete record of AI-assisted contributions and exact prompts.
+
+## 🎵 Audio Credits
+
+The following sound effects were sourced from [Freesound](https://freesound.org/) and are used under their respective Creative Commons licenses:
+
+| File | Original Sound | Creator | License |
+|---|---|---|---|
+| `cannon.ogg` | [Cannonball.mp3] | [Kastenfrosch] | CC0 / CC BY 4.0 |
+| `nuke.ogg` | [Bomb Falling Whistle] | [Qvantor] | CC0 / CC BY 4.0 |
+| `bowling_strike.ogg` | [Bowling Strike] | [SieuAmThanh] | CC0 / CC BY 4.0 |
+| `pop.ogg` | [Hard pop.wav] | [juskiddink] | CC0 / CC BY 4.0 |
+
+Links to each original sound:
+- `cannon.ogg`: https://freesound.org/people/Kastenfrosch/sounds/162455/
+- `nuke.ogg`: https://freesound.org/people/Qvantor/sounds/882286/
+- `bowling_strike.ogg`: https://freesound.org/people/SieuAmThanh/sounds/514385/
+- `pop.ogg`: https://freesound.org/people/juskiddink/sounds/108616/
 
 All architecture, procedural generation, physics integration, UI, audio design, and gameplay logic were designed, integrated, and implemented by the author. No code was copied verbatim from any source without attribution.
