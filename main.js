@@ -111,26 +111,27 @@ window.addEventListener('mousemove', (event) => {
         return;
     }
 
-    if (activeTool === 'build' && buildShape === 'voxel') {
-        const rayEvent = (isPointerLocked && mouselookEnabled)
-            ? { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }
-            : event;
+if (activeTool === 'build' && buildShape === 'voxel') {
+    const rayEvent = (isPointerLocked && mouselookEnabled)
+        ? { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }
+        : event;
 
-        const target = computeBuildTarget(rayEvent);
+    const target = computeBuildTarget(rayEvent);
 
-        if (target) {
-            previewMesh.position.set(
-    target.x,
-    target.y + brushY / 2,
-    target.z
-);
-            previewMesh.visible = true;
-        } else {
-            previewMesh.visible = false;
-        }
-    } else {
+    if (target) {
+    previewMesh.scale.set(brushX, brushY, brushZ);
+    previewMesh.position.set(
+        target.x,
+        target.y + (brushY - 1) / 2,
+        target.z
+    );
+    previewMesh.visible = true;
+} else {
         previewMesh.visible = false;
     }
+} else {
+    previewMesh.visible = false;
+}
 });
 
 // First-person mouse movement
@@ -1122,6 +1123,7 @@ function computeBuildTarget(event) {
     if (intersects.length === 0) return null;
 
     const intersect = intersects[0];
+
     if (intersect.object === ground) {
         return new THREE.Vector3(
             Math.round(intersect.point.x),
@@ -1139,7 +1141,15 @@ function computeBuildTarget(event) {
     normal.transformDirection(instanceMatrix);
     normal.transformDirection(voxelMesh.matrixWorld);
 
-    return voxelCenter.add(normal);
+    // One voxel outward from the hit face surface
+    const surface = voxelCenter.clone().addScaledVector(normal, 0.5);
+
+    // Snap to voxel center
+    return new THREE.Vector3(
+        Math.round(surface.x),
+        Math.round(surface.y - 0.5) + 0.5,
+        Math.round(surface.z)
+    );
 }
 
 // --- 7. UI EVENT LISTENERS ---
